@@ -2,6 +2,7 @@
 Exploratory Data Analysis (EDA) using Python
 
 📊 Project Overview
+
 This project analyzes a comprehensive dataset of hotel bookings (City Hotels and Resort Hotels) to understand guest behavior and the factors governing booking cancellations. By identifying patterns in lead time, seasonality, and distribution channels, the analysis provides actionable recommendations to reduce cancellations and maximize revenue.
 
 🛠️ Tech Stack
