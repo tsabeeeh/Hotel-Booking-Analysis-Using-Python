@@ -1,5 +1,7 @@
 # Hotel bookings: what drives cancellations, and what they cost
 
+![Cover](docs/cover.png)
+
 119,390 bookings across two hotels, 37.0% of them cancelled. This project finds which bookings cancel, puts a number on the room revenue that walks out, and turns it into a policy the front office can use.
 
 **Tools:** Python (pandas, matplotlib), Power BI
