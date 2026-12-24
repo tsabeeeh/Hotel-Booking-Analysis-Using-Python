@@ -1,51 +1,51 @@
-# 🏨 Hotel Booking Business Analysis -Using-Python
-Exploratory Data Analysis (EDA) using Python
+# Hotel bookings: what drives cancellations, and what they cost
 
-📊 Project Overview
+119,390 bookings across two hotels, 37.0% of them cancelled. This project finds which bookings cancel, puts a number on the room revenue that walks out, and turns it into a policy the front office can use.
 
-This project analyzes a comprehensive dataset of hotel bookings (City Hotels and Resort Hotels) to understand guest behavior and the factors governing booking cancellations. By identifying patterns in lead time, seasonality, and distribution channels, the analysis provides actionable recommendations to reduce cancellations and maximize revenue.
+**Tools:** Python (pandas, matplotlib), Power BI
 
-🛠️ Tech Stack
-Language: Python
+![Cancellation rate by lead time](docs/cancellation-by-lead-time.png)
 
-Libraries: * Pandas (Data manipulation and cleaning)
+## The question
 
-NumPy (Numerical operations)
+A cancellation is a room that was held and then has to be sold again late, usually cheaper. The hotel needs to know which bookings to expect it from, whether the answer is a policy it controls, and what the loss is worth in money rather than percentage.
 
-Matplotlib & Seaborn (Data visualization)
+## The data
 
-🔍 Key Business Questions Addressed
-Cancellations: What percentage of bookings are cancelled, and which hotel type has a higher cancellation rate?
+The Hotel Booking Demand dataset: one row per booking, 32 columns, two hotels in Portugal, July 2015 to August 2017. Arrival date, lead time, market segment, distribution channel, deposit type, previous cancellations, average daily rate, nights and the cancellation flag.
 
-Seasonality: Which months are the busiest for both hotel types?
+## What I did
 
-Pricing: How does the Average Daily Rate (ADR) fluctuate across the year?
+The notebook works through the raw file in order: load, check what is missing, fix the two fields that break a groupby, then cut the cancellation rate by the things a hotel can actually act on (lead time, market segment, channel, booking history, month), and value the lost room revenue as average daily rate times nights.
 
-Guest Demographics: Which countries do most guests come from?
+Each step ends in a chart saved to `docs/`, so the same figures can go straight into a slide or a report. The Power BI report on the same data is the version for a reader who will not open a notebook.
 
-Market Segments: Which distribution channels (Direct, TA/TO, etc.) contribute the most to bookings?
+## What it shows
 
-📈 Core Insights & Findings
-Cancellation Trends: City hotels typically experience higher cancellation rates compared to resort hotels.
+- **37.0% of bookings cancel:** 41.7% at the city hotel, 27.8% at the resort hotel.
+- **Lead time is the driver.** 9.6% of bookings made within a week cancel. Bookings made more than a year ahead cancel 67.7% of the time, and the rate climbs at every step in between. 77,536 of the 119,390 bookings sit in the 31 to 365 day band, where it runs 37.7% to 55.5%.
+- **Groups are the leak.** Group bookings cancel 61.1% of the time on 19,811 bookings, against 36.7% for Online TA, 18.7% for Corporate and 15.3% for Direct.
+- **A prior cancellation predicts the next one.** Guests with at least one previous cancellation cancel 91.6% of the time. Repeat guests cancel 14.5%.
+- **The peak season is not the safe season.** August is the busiest month (13,877 bookings) and the most expensive (average daily rate 140), and the cancellation rate stays between 30% and 41% all year. Volume and loss arrive together.
+- **What it costs.** Cancelled stays carry 16.7M of 42.7M in room revenue, 39.1% of the book, and 154,217 of 409,257 room nights. August alone loses 3.0M and July 2.5M.
+- **The deposit field is a trap.** "Non Refund" bookings cancel 99.4% of the time, which is how the flag was recorded, not a policy effect. I left it out of the recommendations.
 
-Lead Time Impact: Bookings made with a very high lead time are significantly more likely to be cancelled.
+## What I would do with it
 
-Peak Seasons: August and July are the busiest months, while January sees the lowest occupancy.
+1. **Size the overbooking buffer from lead time.** A room sold 180 or more days out comes back about 55% to 68% of the time. That is a rate you can plan against.
+2. **Put a deposit or staged payment on long-lead group and Online TA bookings.** Test it on one segment for one season instead of across the board.
+3. **Flag prior cancellers in the booking flow.** The field is already there and it separates 91.6% from 33.9%.
+4. **Protect repeat and direct bookings.** They cancel at 14.5% and 15.3%, so a direct offer to a returning guest is cheaper than replacing a cancelled group block in August.
 
-Deposit Type: Bookings with "No Deposit" show a higher tendency for cancellation, suggesting a need for stricter deposit policies during peak periods.
+## Limits
 
-🚀 How to Run the Analysis
-Clone the Repo: ```bash git clone https://www.google.com/search?q=https://github.com/tsabeeeh/Hotel-Booking-Analysis-Using-Python.git
+- Two hotels in Portugal, ending August 2017. The rates and the patterns are theirs.
+- `adr` is the rate recorded on the booking, so the revenue figures are book value, not cash collected.
+- 715 bookings have zero nights and 180 have no guests. They stay in the totals so the headline numbers match the raw file, and they change no conclusion.
 
-Install Dependencies:
+## In this repo
 
-Bash
-
-pip install pandas numpy matplotlib seaborn
-Run the Notebook: Open Hotel booking.ipynb in Jupyter Notebook or Google Colab and run all cells to reproduce the visualizations.
-
-📂 Repository Structure
-Hotel booking.ipynb: The main Jupyter Notebook containing the code, analysis, and visualizations.
-
-hotel_bookings.csv: The raw dataset (ensure this is in the same directory as the notebook).
-
+- `notebooks/01_cancellation_analysis.ipynb` — the analysis, with outputs and charts
+- `powerbi/hotel-bookings.pbix` — the dashboard version
+- `docs/` — charts and dashboard screenshots
+- `data/` — where the CSV goes (not committed)
