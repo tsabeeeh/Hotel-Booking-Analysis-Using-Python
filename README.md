@@ -8,6 +8,13 @@
 
 ![Cancellation rate by lead time](docs/cancellation-by-lead-time.png)
 
+## Live dashboard
+
+[Open the interactive dashboard](https://files.instinct.com/i1a3zj234y4m-five-live-dashboards-from-my-bi/hotel) to filter by year, hotel and market segment. The cancellation rate and the revenue at risk are recomputed as you change them.
+
+It is built from this repository's own output tables, so the filters change the view and never the numbers.
+
+
 ## The question
 
 A cancellation is a room that was held and then has to be sold again late, usually cheaper. The hotel needs to know which bookings to expect it from, whether the answer is a policy it controls, and what the loss is worth in money rather than percentage.
@@ -51,3 +58,7 @@ Each step ends in a chart saved to `docs/`, so the same figures can go straight 
 - `powerbi/hotel-bookings.pbix` — the dashboard version
 - `docs/` — charts and dashboard screenshots
 - `data/` — where the CSV goes (not committed)
+
+## Tools
+
+SQL Server and T-SQL · Power BI and DAX · Python · DuckDB where the project uses it.
