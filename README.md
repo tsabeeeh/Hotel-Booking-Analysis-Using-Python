@@ -8,12 +8,6 @@
 
 ![Cancellation rate by lead time](docs/cancellation-by-lead-time.png)
 
-## Live dashboard
-
-[Open the interactive dashboard](https://files.instinct.com/i1a3zj234y4m-five-live-dashboards-from-my-bi/hotel) to filter by year, hotel and market segment. The cancellation rate and the revenue at risk are recomputed as you change them.
-
-It is built from this repository's own output tables, so the filters change the view and never the numbers.
-
 
 ## The question
 
